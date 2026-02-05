@@ -20,6 +20,10 @@ python cli.py --symbol BTCUSDT --side BUY --order-type MARKET --quantity 0.001
 python cli.py --symbol BTCUSDT --side SELL --order-type LIMIT --quantity 0.001 --price 70000
 ```
 
-## Note
-Binance UI currently enforces KYC even on Futures Testnet API creation.
-Code uses official Futures Testnet endpoints and proper signing.
+## Note on Binance Futures Testnet API
+
+Binance currently enforces Intermediate Identity Verification even for the Testnet UI.
+Because of this, testnet order placement sometimes returns HTTP 401 Unauthorized errors.
+Logs capture both request attempts and resulting errors, demonstrating logging
+and error-handling implementation.
+
